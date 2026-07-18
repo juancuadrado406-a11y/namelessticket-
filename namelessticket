@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>namelessticket - Boletería para Fiestas en Valledupar</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+  body { background: #0a0a0a; color: #fff; }
+  header { background: #000; color: white; padding: 25px; text-align: center; border-bottom: 3px solid #E10600; }
+  header h1 { font-size: 2.2rem; color: #E10600; letter-spacing: 2px; }
+  header p { color: #ccc; margin-top: 5px; }
+  .container { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
+  .events { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+  .card { background: #111; border-radius: 12px; overflow: hidden; border: 1px solid #222; transition: 0.3s; }
+  .card:hover { border-color: #E10600; transform: translateY(-5px); }
+  .card img { width: 100%; height: 220px; object-fit: cover; }
+  .card-content { padding: 18px; }
+  .card h3 { color: #E10600; margin-bottom: 8px; font-size: 1.3rem; }
+  .card p { font-size: 0.9rem; color: #aaa; margin-bottom: 5px; }
+  .price { font-weight: bold; font-size: 1.3rem; color: #fff; margin: 12px 0; }
+  button { background: #E10600; color: white; border: none; padding: 12px 15px; border-radius: 8px; cursor: pointer; width: 100%; font-weight: bold; font-size: 1rem; }
+  button:hover { background: #b30500; }
+  .cart { position: fixed; top: 20px; right: 20px; background: #111; padding: 18px; border-radius: 12px; border: 2px solid #E10600; width: 300px; }
+  .cart h4 { margin-bottom: 12px; color: #E10600; }
+  .cart-item { font-size: 0.9rem; margin-bottom: 6px; color: #ddd; }
+  .total { font-weight: bold; margin-top: 12px; color: #fff; }
+  .tag { background: #E10600; color: #000; padding: 3px 8px; border-radius: 5px; font-size: 0.8rem; font-weight: bold; display: inline-block; margin-bottom: 8px; }
+  @media(max-width: 768px){ .cart{ position: static; width: 100%; margin-top: 20px; } }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>NAMELESSTICKET</h1>
+  <p>Boletería oficial para las mejores fiestas en Valledupar 🎶</p>
+</header>
+
+<div class="container">
+  <div class="events" id="events"></div>
+</div>
+
+<div class="cart" id="cart">
+  <h4>Tu Carrito</h4>
+  <div id="cart-items">Vacío</div>
+  <div class="total" id="total"></div>
+  <button onclick="pagar()">Comprar Ahora</button>
+</div>
+
+<script>
+const eventos = [
+  { id: 1, nombre: "Vallenato Night", fecha: "23 Ago 2026", lugar: "Club La Casa Grande - Valledupar", precio: 50000, img: "https://picsum.photos/400/220?random=1", tag: "VALLENATO" },
+  { id: 2, nombre: "Reggaeton Fest", fecha: "30 Ago 2026", lugar: "Mayales Plaza - Valledupar", precio: 45000, img: "https://picsum.photos/400/220?random=2", tag: "REGGAETON" },
+  { id: 3, nombre: "Electro Parranda", fecha: "6 Sep 2026", lugar: "Bongo Bar - Valledupar", precio: 35000, img: "https://picsum.photos/400/220?random=3", tag: "ELECTRO" }
+];
+
+let carrito = [];
+
+function mostrarEventos() {
+  const cont = document.getElementById('events');
+  cont.innerHTML = eventos.map(e => `
+    <div class="card">
+      <img src="${e.img}" alt="${e.nombre}">
+      <div class="card-content">
+        <span class="tag">${e.tag}</span>
+        <h3>${e.nombre}</h3>
+        <p>📅 ${e.fecha}</p>
+        <p>📍 ${e.lugar}</p>
+        <div class="price">$${e.precio.toLocaleString('es-CO')} COP</div>
+        <button onclick="agregar(${e.id})">Comprar Boleta</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function agregar(id) {
+  const evento = eventos.find(e => e.id === id);
+  carrito.push(evento);
+  actualizarCarrito();
+}
+
+function actualizarCarrito() {
+  const cont = document.getElementById('cart-items');
+  const total = carrito.reduce((sum, e) => sum + e.precio, 0);
+  cont.innerHTML = carrito.map(e => `<div class="cart-item">🎟️ ${e.nombre}</div>`).join('') || 'Vacío';
+  document.getElementById('total').innerText = total ? `Total: $${total.toLocaleString('es-CO')} COP` : '';
+}
+
+function pagar() {
+  if(carrito.length === 0) return alert('Tu carrito está vacío');
+  alert('✅ Compra simulada exitosa!\n\nEn la versión real te llegaría tu boleta QR de namelessticket al correo.');
+  carrito = [];
+  actualizarCarrito();
+}
+
+mostrarEventos();
+</script>
+
+</body>
+</html>
